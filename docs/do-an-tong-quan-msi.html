@@ -140,6 +140,50 @@
   }
   .pill.accent{background:var(--accent);color:#fff;border-color:var(--accent);}
 
+  /* Category illustration showcase */
+  .showcase-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;}
+  @media (max-width:760px){.showcase-grid{grid-template-columns:repeat(3,1fr);}}
+  @media (max-width:420px){.showcase-grid{grid-template-columns:repeat(2,1fr);}}
+  .showcase-card{
+    background:#fff;border-radius:16px;padding:16px 8px 12px;
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    text-align:center;
+  }
+  .showcase-icon{
+    width:44px;height:44px;
+    stroke:var(--accent);stroke-width:1.8;fill:none;
+    stroke-linecap:round;stroke-linejoin:round;
+  }
+  .showcase-card .t{font-size:11.5px;font-weight:600;color:var(--ink);line-height:1.3;}
+
+  /* Feature list with icon chips (Phạm vi hệ thống) */
+  .feature-list{display:flex;flex-direction:column;gap:10px;margin:8px 0 0;}
+  .feature-row{display:flex;align-items:center;gap:10px;font-size:13px;line-height:1.4;}
+  .f-icon{
+    width:32px;height:32px;border-radius:10px;background:#fff;
+    display:flex;align-items:center;justify-content:center;flex:none;
+  }
+  .f-icon svg{width:17px;height:17px;stroke:var(--accent);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+
+  /* Mục tiêu đồ án: stat strip + objective cards */
+  .stat-strip{display:flex;gap:10px;flex-wrap:wrap;margin:2px 0 16px;}
+  .stat-chip{
+    background:#fff;border-radius:12px;padding:10px 14px;text-align:center;flex:1;min-width:108px;
+  }
+  .stat-chip .n{font-size:19px;font-weight:800;color:var(--accent);line-height:1.2;}
+  .stat-chip .l{font-size:10.3px;color:var(--sub);font-weight:600;}
+
+  .obj-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media (max-width:720px){.obj-grid{grid-template-columns:1fr;}}
+  .obj-card{background:#fff;border-radius:14px;padding:16px 18px;}
+  .obj-card .head{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .obj-card .head .ic{width:32px;height:32px;border-radius:10px;background:var(--panel);display:flex;align-items:center;justify-content:center;flex:none;}
+  .obj-card .head .ic svg{width:17px;height:17px;stroke:var(--accent);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+  .obj-card .head .tt{font-weight:700;font-size:13.5px;}
+  .obj-card p{margin:0 0 8px;font-size:12.4px;color:var(--sub);}
+  .obj-card ul{margin:0;padding-left:18px;font-size:12.4px;}
+  .obj-card li{margin-bottom:4px;}
+
   /* Architecture diagram */
   .arch{display:flex;flex-direction:column;gap:0;align-items:center;}
   .arch-row{display:flex;gap:14px;align-items:stretch;justify-content:center;width:100%;}
@@ -228,6 +272,42 @@
   .usecase-legend i{width:16px;height:2px;background:#b9b9bb;display:inline-block;}
   .usecase-legend i.admin{background:var(--accent);}
 
+  /* Tech stack icon grid (section 2) */
+  .tech-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:4px;}
+  @media (max-width:760px){.tech-grid{grid-template-columns:repeat(2,1fr);}}
+  .tech-card{
+    background:#fff;border-radius:14px;padding:14px 10px;
+    display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;
+  }
+  .tech-icon{width:32px;height:32px;stroke:var(--accent);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+  .tech-card .t{font-size:11.5px;font-weight:700;}
+  .tech-card .d{font-size:10.3px;color:var(--sub);}
+
+  /* Timeline / Gantt (section 2) */
+  .timeline{margin:4px 0 18px;}
+  .timeline-bar{display:flex;border-radius:10px;overflow:hidden;height:38px;}
+  .timeline-bar .tl-seg{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;padding:0 4px;text-align:center;}
+  .timeline-caption{display:flex;margin-top:6px;}
+  .timeline-caption .tl-seg{font-size:10px;color:var(--sub);text-align:center;font-weight:500;}
+
+  /* Module map (section 4) */
+  .mod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;}
+  @media (max-width:760px){.mod-grid{grid-template-columns:repeat(2,1fr);}}
+  .mod-box{
+    background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:14px 12px;text-align:center;
+  }
+  .mod-box .icon{width:26px;height:26px;stroke:var(--accent);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;margin:0 auto 6px;}
+  .mod-box .t{font-weight:700;font-size:13px;margin-bottom:2px;}
+  .mod-box .d{font-size:11px;color:var(--sub);}
+
+  /* icon inside arch boxes (section 5) */
+  .arch-box-head{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:3px;}
+  .arch-icon{width:18px;height:18px;stroke:var(--accent);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none;}
+
+  /* icon inside entity head (section 6) */
+  .entity .head .name{display:flex;align-items:center;gap:6px;}
+  .entity .head .name svg{width:14px;height:14px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;}
+
   @media print{
     body{font-size:12.5px;}
     header.cover{border-radius:0;}
@@ -281,25 +361,113 @@
       <p style="margin:0">MSI (Micro-Star International) là hãng phần cứng máy tính nổi tiếng với các dòng laptop gaming, linh kiện PC (mainboard, VGA, nguồn, case) và thiết bị ngoại vi. Thị trường bán lẻ sản phẩm công nghệ, đặc biệt gaming gear, đang phát triển mạnh tại Việt Nam, kéo theo nhu cầu về một kênh bán hàng trực tuyến chuyên biệt — có khả năng trình bày chi tiết thông số kỹ thuật, so sánh sản phẩm và hỗ trợ khách hàng ra quyết định mua hàng. Đồ án xây dựng một hệ thống e-commerce mô phỏng kênh bán hàng chính thức của MSI, vận dụng kiến thức về phân tích thiết kế hệ thống, lập trình web, cơ sở dữ liệu và bảo mật ứng dụng.</p>
     </div>
 
-    <div class="grid-2">
-      <div class="card">
-        <h3>Mục tiêu đồ án</h3>
-        <ul>
-          <li>Khách hàng tìm kiếm, xem chi tiết và mua sản phẩm MSI (laptop, linh kiện, gaming gear) trực tuyến.</li>
-          <li>Phân hệ quản trị (admin) quản lý sản phẩm, đơn hàng, khách hàng, khuyến mãi.</li>
-          <li>Áp dụng quy trình phân tích – thiết kế – triển khai theo mô hình 3-layer / Client–Server.</li>
-          <li>Đảm bảo yêu cầu phi chức năng: hiệu năng, bảo mật, khả năng mở rộng.</li>
-        </ul>
+    <div class="card">
+      <h3 style="margin-top:0">Nhóm sản phẩm kinh doanh</h3>
+      <p style="margin:0 0 14px;font-size:13px;color:var(--sub);">Minh hoạ 6 nhóm danh mục chính hệ thống sẽ bán — vẽ bằng icon (chưa dùng ảnh chụp sản phẩm thật vì vấn đề bản quyền hình ảnh thương hiệu MSI).</p>
+      <div class="showcase-grid">
+        <div class="showcase-card">
+          <svg class="showcase-icon" viewBox="0 0 48 48"><rect x="10" y="10" width="28" height="19" rx="2"/><line x1="16" y1="16" x2="32" y2="16"/><line x1="16" y1="21" x2="28" y2="21"/><path d="M6 33h36l-3 5H9l-3-5z"/></svg>
+          <div class="t">Laptop gaming</div>
+        </div>
+        <div class="showcase-card">
+          <svg class="showcase-icon" viewBox="0 0 48 48"><rect x="8" y="8" width="32" height="32" rx="2"/><rect x="16" y="16" width="8" height="8"/><line x1="4" y1="14" x2="8" y2="14"/><line x1="4" y1="22" x2="8" y2="22"/><line x1="4" y1="30" x2="8" y2="30"/><line x1="40" y1="14" x2="44" y2="14"/><line x1="40" y1="30" x2="44" y2="30"/><line x1="14" y1="4" x2="14" y2="8"/><line x1="30" y1="4" x2="30" y2="8"/><line x1="14" y1="40" x2="14" y2="44"/><line x1="30" y1="40" x2="30" y2="44"/></svg>
+          <div class="t">Mainboard</div>
+        </div>
+        <div class="showcase-card">
+          <svg class="showcase-icon" viewBox="0 0 48 48"><rect x="6" y="14" width="36" height="16" rx="2"/><circle cx="16" cy="22" r="4"/><circle cx="30" cy="22" r="4"/><line x1="6" y1="34" x2="14" y2="34"/><line x1="6" y1="38" x2="14" y2="38"/></svg>
+          <div class="t">VGA (card đồ hoạ)</div>
+        </div>
+        <div class="showcase-card">
+          <svg class="showcase-icon" viewBox="0 0 48 48"><rect x="10" y="10" width="28" height="22" rx="2"/><circle cx="24" cy="21" r="5"/><path d="M18 36l-3 6M30 36l3 6M24 36v6"/></svg>
+          <div class="t">Nguồn (PSU)</div>
+        </div>
+        <div class="showcase-card">
+          <svg class="showcase-icon" viewBox="0 0 48 48"><rect x="14" y="4" width="20" height="40" rx="2"/><circle cx="24" cy="12" r="2"/><line x1="18" y1="20" x2="30" y2="20"/><line x1="18" y1="25" x2="30" y2="25"/><rect x="18" y="32" width="12" height="7" rx="1"/></svg>
+          <div class="t">Case (vỏ máy)</div>
+        </div>
+        <div class="showcase-card">
+          <svg class="showcase-icon" viewBox="0 0 48 48"><path d="M10 26v-4a14 14 0 0 1 28 0v4"/><rect x="6" y="24" width="8" height="14" rx="3"/><rect x="34" y="24" width="8" height="14" rx="3"/><path d="M14 38v2a6 6 0 0 0 6 6h2"/></svg>
+          <div class="t">Gaming gear</div>
+        </div>
       </div>
-      <div class="card">
-        <h3>Đối tượng sử dụng</h3>
-        <table>
-          <tr><th>Đối tượng</th><th>Vai trò</th></tr>
-          <tr><td>Khách hàng</td><td>Tìm kiếm, xem sản phẩm, đặt hàng, theo dõi đơn hàng, đánh giá</td></tr>
-          <tr><td>Quản trị viên</td><td>Quản lý sản phẩm, danh mục, đơn hàng, khuyến mãi, người dùng</td></tr>
-          <tr><td>Nhân viên CSKH <span class="pill">tuỳ chọn</span></td><td>Xử lý đơn hàng, hỗ trợ khách hàng</td></tr>
-        </table>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Mục tiêu đồ án</h3>
+      <div class="stat-strip">
+        <div class="stat-chip"><div class="n">7</div><div class="l">nhóm chức năng khách hàng</div></div>
+        <div class="stat-chip"><div class="n">5</div><div class="l">nhóm chức năng quản trị</div></div>
+        <div class="stat-chip"><div class="n">3</div><div class="l">actor hệ thống</div></div>
+        <div class="stat-chip"><div class="n">10</div><div class="l">bảng CSDL (ERD)</div></div>
+        <div class="stat-chip"><div class="n">5/12</div><div class="l">giai đoạn / tuần triển khai</div></div>
       </div>
+
+      <div class="obj-grid">
+        <div class="obj-card">
+          <div class="head">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 12h11l1.8-8H6"/><circle cx="9" cy="20" r="1.3" fill="var(--accent)" stroke="none"/><circle cx="17" cy="20" r="1.3" fill="var(--accent)" stroke="none"/></svg></span>
+            <span class="tt">1. Trải nghiệm mua sắm cho khách hàng</span>
+          </div>
+          <p>Cho phép khách hàng tự phục vụ toàn bộ hành trình mua sản phẩm MSI (laptop, linh kiện, gaming gear) mà không cần hỗ trợ trực tiếp.</p>
+          <ul>
+            <li>Tìm kiếm &amp; lọc theo danh mục, giá, thông số kỹ thuật (RAM, CPU, GPU...)</li>
+            <li>Xem chi tiết sản phẩm: ảnh, specs, đánh giá từ người mua trước</li>
+            <li>Giỏ hàng → đặt hàng → thanh toán (sandbox VNPay/Momo)</li>
+            <li>Theo dõi trạng thái đơn &amp; đánh giá sau khi nhận hàng</li>
+          </ul>
+        </div>
+
+        <div class="obj-card">
+          <div class="head">
+            <span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="6" rx="1"/><rect x="3" y="11" width="18" height="6" rx="1"/><circle cx="6" cy="6" r="0.6" fill="var(--accent)" stroke="none"/><circle cx="6" cy="14" r="0.6" fill="var(--accent)" stroke="none"/></svg></span>
+            <span class="tt">2. Vận hành cho quản trị viên</span>
+          </div>
+          <p>Trao cho admin công cụ quản lý toàn bộ vòng đời sản phẩm và đơn hàng, giảm thao tác thủ công ngoài hệ thống.</p>
+          <ul>
+            <li>CRUD sản phẩm &amp; danh mục, cập nhật tồn kho</li>
+            <li>Xử lý đơn hàng: xác nhận, cập nhật trạng thái, huỷ</li>
+            <li>Quản lý người dùng và mã khuyến mãi / giảm giá</li>
+            <li>Dashboard thống kê doanh thu theo thời gian, theo danh mục</li>
+          </ul>
+        </div>
+
+        <div class="obj-card">
+          <div class="head">
+            <span class="ic"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.3"/><circle cx="19" cy="6" r="2.3"/><circle cx="19" cy="18" r="2.3"/><path d="M7 12h5M12 12l5-5M12 12l5 5"/></svg></span>
+            <span class="tt">3. Quy trình phân tích – thiết kế bài bản</span>
+          </div>
+          <p>Vận dụng đúng quy trình SDLC đã học thay vì code trực tiếp — mỗi bước đều có tài liệu đi kèm trong đồ án.</p>
+          <ul>
+            <li>Phân tích actor &amp; use-case (mục 3) trước khi code</li>
+            <li>Thiết kế CSDL / ERD 10 thực thể (mục 6) trước khi tạo bảng</li>
+            <li>Kiến trúc 3-layer Client – Server – Database (mục 5)</li>
+            <li>Tổ chức mã nguồn monorepo rõ ràng theo module (mục 4)</li>
+          </ul>
+        </div>
+
+        <div class="obj-card">
+          <div class="head">
+            <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 2.5l8 3.5v6c0 5.2-3.4 8.7-8 9.5-4.6-.8-8-4.3-8-9.5V6l8-3.5z"/><path d="M9 12l2 2 4-4.5"/></svg></span>
+            <span class="tt">4. Yêu cầu phi chức năng</span>
+          </div>
+          <p>Hệ thống không chỉ cần chạy đúng mà phải đủ nhanh, an toàn và dễ mở rộng khi thêm module mới.</p>
+          <ul>
+            <li><b>Hiệu năng:</b> cache Redis cho danh mục/sản phẩm &amp; session</li>
+            <li><b>Bảo mật:</b> JWT access/refresh token, hash mật khẩu, validate input tại API</li>
+            <li><b>Khả năng mở rộng:</b> tách module theo domain (auth, product, order...), đóng gói Docker để scale từng service</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Đối tượng sử dụng</h3>
+      <table>
+        <tr><th>Đối tượng</th><th>Vai trò</th></tr>
+        <tr><td>Khách hàng</td><td>Tìm kiếm, xem sản phẩm, đặt hàng, theo dõi đơn hàng, đánh giá</td></tr>
+        <tr><td>Quản trị viên</td><td>Quản lý sản phẩm, danh mục, đơn hàng, khuyến mãi, người dùng</td></tr>
+        <tr><td>Nhân viên CSKH <span class="pill">tuỳ chọn</span></td><td>Xử lý đơn hàng, hỗ trợ khách hàng</td></tr>
+      </table>
     </div>
 
     <div class="card">
@@ -307,25 +475,25 @@
       <div class="grid-2">
         <div>
           <b style="font-size:13px;">Chức năng khách hàng</b>
-          <ul>
-            <li>Đăng ký / đăng nhập tài khoản</li>
-            <li>Duyệt danh mục (laptop, mainboard, VGA, PSU, case, gaming gear...)</li>
-            <li>Tìm kiếm &amp; lọc theo dòng sản phẩm, giá, thông số kỹ thuật</li>
-            <li>Xem chi tiết sản phẩm (ảnh, specs, đánh giá)</li>
-            <li>Giỏ hàng, đặt hàng / thanh toán</li>
-            <li>Theo dõi trạng thái đơn hàng</li>
-            <li>Đánh giá, bình luận sản phẩm</li>
-          </ul>
+          <div class="feature-list">
+            <div class="feature-row"><span class="f-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14l3 3 5-5"/></svg></span>Đăng ký / đăng nhập tài khoản</div>
+            <div class="feature-row"><span class="f-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span>Duyệt danh mục (laptop, mainboard, VGA, PSU, case, gaming gear...)</div>
+            <div class="feature-row"><span class="f-icon"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><line x1="15" y1="15" x2="21" y2="21"/></svg></span>Tìm kiếm &amp; lọc theo dòng sản phẩm, giá, thông số kỹ thuật</div>
+            <div class="feature-row"><span class="f-icon"><svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span>Xem chi tiết sản phẩm (ảnh, specs, đánh giá)</div>
+            <div class="feature-row"><span class="f-icon"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 12h11l1.8-8H6"/><circle cx="9" cy="20" r="1.3" fill="var(--accent)" stroke="none"/><circle cx="17" cy="20" r="1.3" fill="var(--accent)" stroke="none"/></svg></span>Giỏ hàng, đặt hàng / thanh toán</div>
+            <div class="feature-row"><span class="f-icon"><svg viewBox="0 0 24 24"><rect x="1" y="7" width="13" height="9" rx="1"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="6" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></span>Theo dõi trạng thái đơn hàng</div>
+            <div class="feature-row"><span class="f-icon"><svg viewBox="0 0 24 24"><path d="M12 2.5l3 6 6.6.8-4.8 4.5 1.2 6.5L12 17.2 6 20.3l1.2-6.5-4.8-4.5 6.6-.8z"/></svg></span>Đánh giá, bình luận sản phẩm</div>
+          </div>
         </div>
         <div>
           <b style="font-size:13px;">Chức năng quản trị</b>
-          <ul>
-            <li>Quản lý sản phẩm &amp; danh mục (CRUD)</li>
-            <li>Quản lý đơn hàng (xác nhận, xử lý, huỷ)</li>
-            <li>Quản lý người dùng</li>
-            <li>Quản lý khuyến mãi / mã giảm giá</li>
-            <li>Thống kê, báo cáo doanh thu (dashboard)</li>
-          </ul>
+          <div class="feature-list">
+            <div class="feature-row"><span class="f-icon"><svg viewBox="0 0 24 24"><path d="M12 3l9 5v8l-9 5-9-5V8l9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg></span>Quản lý sản phẩm &amp; danh mục (CRUD)</div>
+            <div class="feature-row"><span class="f-icon"><svg viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2V2z"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/></svg></span>Quản lý đơn hàng (xác nhận, xử lý, huỷ)</div>
+            <div class="feature-row"><span class="f-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="7" r="2.2"/><path d="M15 13.3c2.9.6 5 2.9 5 6.7"/></svg></span>Quản lý người dùng</div>
+            <div class="feature-row"><span class="f-icon"><svg viewBox="0 0 24 24"><path d="M3 11l9-9h9v9l-9 9-9-9z"/><circle cx="16" cy="6" r="1.3" fill="var(--accent)" stroke="none"/></svg></span>Quản lý khuyến mãi / mã giảm giá</div>
+            <div class="feature-row"><span class="f-icon"><svg viewBox="0 0 24 24"><line x1="4" y1="20" x2="4" y2="12"/><line x1="10" y1="20" x2="10" y2="7"/><line x1="16" y1="20" x2="16" y2="14"/><line x1="4" y1="20" x2="20" y2="20"/></svg></span>Thống kê, báo cáo doanh thu (dashboard)</div>
+          </div>
         </div>
       </div>
       <p style="margin:12px 0 0;font-size:13px;color:var(--sub);"><b>Ngoài phạm vi (mở rộng sau):</b> tích hợp cổng thanh toán thật (VNPay/Momo — làm ở mức sandbox mô phỏng), ứng dụng di động native.</p>
@@ -338,6 +506,52 @@
   <section id="dukien">
     <h2><span class="num">2</span>Dự kiến: công nghệ &amp; kế hoạch thực hiện</h2>
     <p class="lead">Công nghệ đề xuất cho từng thành phần và lộ trình triển khai theo giai đoạn.</p>
+
+    <div class="card">
+      <h3 style="margin-top:0">Icon hoá stack công nghệ</h3>
+      <div class="tech-grid">
+        <div class="tech-card">
+          <svg class="tech-icon" viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="28" rx="2"/><line x1="5" y1="16" x2="43" y2="16"/><circle cx="10" cy="12.5" r="1.3" fill="var(--accent)" stroke="none"/><circle cx="14" cy="12.5" r="1.3" fill="var(--accent)" stroke="none"/></svg>
+          <div class="t">Frontend</div>
+          <div class="d">Next.js + Tailwind</div>
+        </div>
+        <div class="tech-card">
+          <svg class="tech-icon" viewBox="0 0 48 48"><rect x="7" y="7" width="34" height="11" rx="2"/><rect x="7" y="20" width="34" height="11" rx="2"/><rect x="7" y="33" width="34" height="8" rx="2"/><circle cx="13" cy="12.5" r="1.4" fill="var(--accent)" stroke="none"/><circle cx="13" cy="25.5" r="1.4" fill="var(--accent)" stroke="none"/></svg>
+          <div class="t">Backend</div>
+          <div class="d">Node.js + Express</div>
+        </div>
+        <div class="tech-card">
+          <svg class="tech-icon" viewBox="0 0 48 48"><ellipse cx="24" cy="11" rx="16" ry="6"/><path d="M8 11v26c0 3.3 7.2 6 16 6s16-2.7 16-6V11"/><path d="M8 20c0 3.3 7.2 6 16 6s16-2.7 16-6"/><path d="M8 29c0 3.3 7.2 6 16 6s16-2.7 16-6"/></svg>
+          <div class="t">Database</div>
+          <div class="d">PostgreSQL</div>
+        </div>
+        <div class="tech-card">
+          <svg class="tech-icon" viewBox="0 0 48 48"><path d="M24 5l15 7v12c0 10-6.5 16.5-15 19-8.5-2.5-15-9-15-19V12l15-7z"/><path d="M17 24l5 5 10-10"/></svg>
+          <div class="t">Xác thực</div>
+          <div class="d">JWT access/refresh</div>
+        </div>
+        <div class="tech-card">
+          <svg class="tech-icon" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M26 10l-9 16h7l-2 12 11-18h-8l1-10z" fill="var(--accent)" stroke="none"/></svg>
+          <div class="t">Cache / Session</div>
+          <div class="d">Redis</div>
+        </div>
+        <div class="tech-card">
+          <svg class="tech-icon" viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="30" rx="2"/><circle cx="15" cy="18" r="3.5"/><path d="M5 32l10-9 8 7 7-6 13 11"/></svg>
+          <div class="t">Lưu trữ ảnh</div>
+          <div class="d">Cloudinary / S3</div>
+        </div>
+        <div class="tech-card">
+          <svg class="tech-icon" viewBox="0 0 48 48"><rect x="5" y="11" width="38" height="26" rx="3"/><line x1="5" y1="20" x2="43" y2="20"/><line x1="11" y1="28" x2="21" y2="28"/></svg>
+          <div class="t">Thanh toán</div>
+          <div class="d">VNPay / Momo sandbox</div>
+        </div>
+        <div class="tech-card">
+          <svg class="tech-icon" viewBox="0 0 48 48"><path d="M24 4l18 10v20L24 44 6 34V14L24 4z"/><path d="M6 14l18 10 18-10M24 24v20"/></svg>
+          <div class="t">Triển khai</div>
+          <div class="d">Docker Compose</div>
+        </div>
+      </div>
+    </div>
 
     <div class="card">
       <h3>Công nghệ dự kiến sử dụng</h3>
@@ -356,7 +570,23 @@
     </div>
 
     <div class="card">
-      <h3>Kế hoạch thực hiện (dự kiến)</h3>
+      <h3 style="margin-top:0">Kế hoạch thực hiện (dự kiến)</h3>
+      <div class="timeline">
+        <div class="timeline-bar">
+          <div class="tl-seg" style="flex:2;background:#a50e1c;">GĐ1</div>
+          <div class="tl-seg" style="flex:2;background:#d81324;">GĐ2</div>
+          <div class="tl-seg" style="flex:3;background:#e8616c;">GĐ3</div>
+          <div class="tl-seg" style="flex:2;background:#f3a3a9;color:#1a1a1a;">GĐ4</div>
+          <div class="tl-seg" style="flex:3;background:#f8c9cd;color:#1a1a1a;">GĐ5</div>
+        </div>
+        <div class="timeline-caption">
+          <div class="tl-seg" style="flex:2;">Tuần 1–2</div>
+          <div class="tl-seg" style="flex:2;">Tuần 3–4</div>
+          <div class="tl-seg" style="flex:3;">Tuần 5–7</div>
+          <div class="tl-seg" style="flex:2;">Tuần 8–9</div>
+          <div class="tl-seg" style="flex:3;">Tuần 10–12</div>
+        </div>
+      </div>
       <table>
         <tr><th>Giai đoạn</th><th>Nội dung</th><th>Thời gian</th></tr>
         <tr><td>1</td><td>Khảo sát yêu cầu, phân tích hệ thống (use-case, actor)</td><td>Tuần 1–2</td></tr>
@@ -524,6 +754,29 @@
     <h2><span class="num">4</span>Cấu trúc dự án</h2>
     <p class="lead">Đề xuất tổ chức thư mục dạng monorepo, tách rõ client / server / tài liệu.</p>
 
+    <div class="mod-grid">
+      <div class="mod-box">
+        <svg class="icon" viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="28" rx="2"/><line x1="5" y1="16" x2="43" y2="16"/><circle cx="10" cy="12.5" r="1.3" fill="var(--accent)" stroke="none"/><circle cx="14" cy="12.5" r="1.3" fill="var(--accent)" stroke="none"/></svg>
+        <div class="t">client/</div>
+        <div class="d">Next.js — web khách hàng</div>
+      </div>
+      <div class="mod-box">
+        <svg class="icon" viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="3"/><line x1="24" y1="6" x2="24" y2="42"/><line x1="6" y1="24" x2="42" y2="24"/></svg>
+        <div class="t">admin/</div>
+        <div class="d">Next.js — trang quản trị</div>
+      </div>
+      <div class="mod-box">
+        <svg class="icon" viewBox="0 0 48 48"><rect x="7" y="7" width="34" height="11" rx="2"/><rect x="7" y="20" width="34" height="11" rx="2"/><rect x="7" y="33" width="34" height="8" rx="2"/><circle cx="13" cy="12.5" r="1.4" fill="var(--accent)" stroke="none"/><circle cx="13" cy="25.5" r="1.4" fill="var(--accent)" stroke="none"/></svg>
+        <div class="t">server/</div>
+        <div class="d">Node.js + Express API</div>
+      </div>
+      <div class="mod-box">
+        <svg class="icon" viewBox="0 0 48 48"><path d="M12 5h16l8 8v30H12V5z"/><path d="M28 5v8h8"/><line x1="17" y1="22" x2="31" y2="22"/><line x1="17" y1="29" x2="31" y2="29"/><line x1="17" y1="36" x2="26" y2="36"/></svg>
+        <div class="t">docs/</div>
+        <div class="d">Báo cáo, ERD, use-case</div>
+      </div>
+    </div>
+
     <pre class="tree"><span class="dir">msi-ecommerce/</span>
 ├── <span class="dir">client/</span>                  <span class="cm"># Next.js — ứng dụng khách hàng</span>
 │   ├── <span class="dir">app/</span>                  <span class="cm"># routes: /, /products, /product/[slug], /cart, /checkout, /orders</span>
@@ -578,7 +831,10 @@
       <div class="arch">
         <div class="arch-row">
           <div class="arch-box primary" style="max-width:640px">
-            <div class="t">Client Layer</div>
+            <div class="arch-box-head">
+              <svg class="arch-icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="1.5"/><line x1="2" y1="8" x2="22" y2="8"/><circle cx="5" cy="6" r="0.6" fill="var(--accent)" stroke="none"/></svg>
+              <div class="t">Client Layer</div>
+            </div>
             <div class="d">Next.js (React) + TailwindCSS — Web khách hàng &amp; trang quản trị · Trình duyệt người dùng</div>
           </div>
         </div>
@@ -587,16 +843,25 @@
 
         <div class="arch-row">
           <div class="arch-box primary" style="max-width:640px">
-            <div class="t">Application Layer</div>
+            <div class="arch-box-head">
+              <svg class="arch-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="6" rx="1"/><rect x="3" y="11" width="18" height="6" rx="1"/><circle cx="6" cy="6" r="0.6" fill="var(--accent)" stroke="none"/><circle cx="6" cy="14" r="0.6" fill="var(--accent)" stroke="none"/></svg>
+              <div class="t">Application Layer</div>
+            </div>
             <div class="d">Node.js + Express (TypeScript) — Services: Auth, Product, Category, Cart, Order, Payment, Review, Promotion, Admin</div>
           </div>
           <div class="arch-side">
             <div class="arch-box arch-ext">
-              <div class="t" style="font-size:12.5px">Payment Gateway</div>
+              <div class="arch-box-head">
+                <svg class="arch-icon" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="9" x2="22" y2="9"/><line x1="6" y1="14" x2="11" y2="14"/></svg>
+                <div class="t" style="font-size:12.5px">Payment Gateway</div>
+              </div>
               <div class="d">VNPay / Momo (sandbox)</div>
             </div>
             <div class="arch-box arch-ext">
-              <div class="t" style="font-size:12.5px">Image Storage</div>
+              <div class="arch-box-head">
+                <svg class="arch-icon" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="10" r="1.8"/><path d="M2 17l6-5 4 3.5 4-3.5 6 5"/></svg>
+                <div class="t" style="font-size:12.5px">Image Storage</div>
+              </div>
               <div class="d">Cloudinary / S3</div>
             </div>
           </div>
@@ -606,11 +871,17 @@
 
         <div class="arch-row">
           <div class="arch-box" style="max-width:300px">
-            <div class="t">PostgreSQL</div>
+            <div class="arch-box-head">
+              <svg class="arch-icon" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 10c0 1.7 3.6 3 8 3s8-1.3 8-3"/><path d="M4 14c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+              <div class="t">PostgreSQL</div>
+            </div>
             <div class="d">Dữ liệu chính: user, product, order, review...</div>
           </div>
           <div class="arch-box" style="max-width:300px">
-            <div class="t">Redis</div>
+            <div class="arch-box-head">
+              <svg class="arch-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M13 4l-5 9h4l-1 7 6-10h-4l0.5-6z" fill="var(--accent)" stroke="none"/></svg>
+              <div class="t">Redis</div>
+            </div>
             <div class="d">Cache danh mục/sản phẩm, session, giỏ hàng tạm</div>
           </div>
         </div>
@@ -642,7 +913,7 @@
     <div class="erd-grid">
 
       <div class="entity">
-        <div class="head">User <span class="cnt">người dùng</span></div>
+        <div class="head"><span class="name"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>User</span> <span class="cnt">người dùng</span></div>
         <div class="body">
           <div class="field"><span class="k pk">id</span><span class="ty">PK · uuid</span></div>
           <div class="field"><span class="k">full_name</span><span class="ty">varchar</span></div>
@@ -655,7 +926,7 @@
       </div>
 
       <div class="entity">
-        <div class="head">Category <span class="cnt">danh mục</span></div>
+        <div class="head"><span class="name"><svg viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3V6z"/></svg>Category</span> <span class="cnt">danh mục</span></div>
         <div class="body">
           <div class="field"><span class="k pk">id</span><span class="ty">PK · uuid</span></div>
           <div class="field"><span class="k">name</span><span class="ty">varchar</span></div>
@@ -665,7 +936,7 @@
       </div>
 
       <div class="entity">
-        <div class="head">Product <span class="cnt">sản phẩm</span></div>
+        <div class="head"><span class="name"><svg viewBox="0 0 24 24"><path d="M12 3l9 5v8l-9 5-9-5V8l9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Product</span> <span class="cnt">sản phẩm</span></div>
         <div class="body">
           <div class="field"><span class="k pk">id</span><span class="ty">PK · uuid</span></div>
           <div class="field"><span class="k fk">category_id</span><span class="ty">FK → Category</span></div>
@@ -680,7 +951,7 @@
       </div>
 
       <div class="entity">
-        <div class="head">Cart <span class="cnt">giỏ hàng</span></div>
+        <div class="head"><span class="name"><svg viewBox="0 0 24 24"><path d="M3 4h2l2.2 12h11l1.8-8H6"/><circle cx="9" cy="20" r="1.3" fill="#fff" stroke="none"/><circle cx="17" cy="20" r="1.3" fill="#fff" stroke="none"/></svg>Cart</span> <span class="cnt">giỏ hàng</span></div>
         <div class="body">
           <div class="field"><span class="k pk">id</span><span class="ty">PK · uuid</span></div>
           <div class="field"><span class="k fk">user_id</span><span class="ty">FK → User · unique</span></div>
@@ -689,7 +960,7 @@
       </div>
 
       <div class="entity">
-        <div class="head">CartItem <span class="cnt">dòng giỏ hàng</span></div>
+        <div class="head"><span class="name"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="17" y2="13"/><line x1="7" y1="17" x2="13" y2="17"/></svg>CartItem</span> <span class="cnt">dòng giỏ hàng</span></div>
         <div class="body">
           <div class="field"><span class="k pk">id</span><span class="ty">PK · uuid</span></div>
           <div class="field"><span class="k fk">cart_id</span><span class="ty">FK → Cart</span></div>
@@ -699,7 +970,7 @@
       </div>
 
       <div class="entity">
-        <div class="head">Order <span class="cnt">đơn hàng</span></div>
+        <div class="head"><span class="name"><svg viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2V2z"/><line x1="9" y1="7" x2="15" y2="7"/><line x1="9" y1="11" x2="15" y2="11"/></svg>Order</span> <span class="cnt">đơn hàng</span></div>
         <div class="body">
           <div class="field"><span class="k pk">id</span><span class="ty">PK · uuid</span></div>
           <div class="field"><span class="k fk">user_id</span><span class="ty">FK → User</span></div>
@@ -712,7 +983,7 @@
       </div>
 
       <div class="entity">
-        <div class="head">OrderItem <span class="cnt">dòng đơn hàng</span></div>
+        <div class="head"><span class="name"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.4" fill="#fff" stroke="none"/><line x1="12" y1="9" x2="17" y2="9"/><circle cx="8" cy="15" r="1.4" fill="#fff" stroke="none"/><line x1="12" y1="15" x2="17" y2="15"/></svg>OrderItem</span> <span class="cnt">dòng đơn hàng</span></div>
         <div class="body">
           <div class="field"><span class="k pk">id</span><span class="ty">PK · uuid</span></div>
           <div class="field"><span class="k fk">order_id</span><span class="ty">FK → Order</span></div>
@@ -723,7 +994,7 @@
       </div>
 
       <div class="entity">
-        <div class="head">Payment <span class="cnt">thanh toán</span></div>
+        <div class="head"><span class="name"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="9" x2="22" y2="9"/><line x1="5" y1="14" x2="10" y2="14"/></svg>Payment</span> <span class="cnt">thanh toán</span></div>
         <div class="body">
           <div class="field"><span class="k pk">id</span><span class="ty">PK · uuid</span></div>
           <div class="field"><span class="k fk">order_id</span><span class="ty">FK → Order · unique</span></div>
@@ -735,7 +1006,7 @@
       </div>
 
       <div class="entity">
-        <div class="head">Review <span class="cnt">đánh giá</span></div>
+        <div class="head"><span class="name"><svg viewBox="0 0 24 24"><path d="M12 2.5l3 6 6.6.8-4.8 4.5 1.2 6.5L12 17.2 6 20.3l1.2-6.5-4.8-4.5 6.6-.8z" fill="#fff" stroke="none"/></svg>Review</span> <span class="cnt">đánh giá</span></div>
         <div class="body">
           <div class="field"><span class="k pk">id</span><span class="ty">PK · uuid</span></div>
           <div class="field"><span class="k fk">user_id</span><span class="ty">FK → User</span></div>
@@ -747,7 +1018,7 @@
       </div>
 
       <div class="entity">
-        <div class="head">Promotion <span class="cnt">khuyến mãi</span></div>
+        <div class="head"><span class="name"><svg viewBox="0 0 24 24"><path d="M3 11l9-9h9v9l-9 9-9-9z"/><circle cx="16" cy="6" r="1.3" fill="#fff" stroke="none"/></svg>Promotion</span> <span class="cnt">khuyến mãi</span></div>
         <div class="body">
           <div class="field"><span class="k pk">id</span><span class="ty">PK · uuid</span></div>
           <div class="field"><span class="k">code</span><span class="ty">varchar · unique</span></div>
