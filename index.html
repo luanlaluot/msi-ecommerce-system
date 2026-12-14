@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đồ án tốt nghiệp — Hệ thống E-commerce MSI</title>
+<style>
+  :root{
+    --ink:#1a1a1a;
+    --sub:#5a5a5a;
+    --bg:#ffffff;
+    --panel:#f6f6f7;
+    --line:#e3e3e5;
+    --accent:#d81324; /* MSI red */
+    --accent-dark:#a50e1c;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+    font-size:15.5px;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:40px 28px 80px;}
+
+  header.cover{
+    background:linear-gradient(135deg,#141414 0%, #1f1f1f 60%, var(--accent-dark) 140%);
+    color:#fff;
+    border-radius:20px;
+    padding:46px 40px;
+    margin-bottom:36px;
+    position:relative;
+    overflow:hidden;
+  }
+  header.cover::after{
+    content:"";
+    position:absolute; right:-60px; top:-60px;
+    width:220px;height:220px;border-radius:50%;
+    background:radial-gradient(circle, rgba(216,19,36,0.55) 0%, rgba(216,19,36,0) 70%);
+  }
+  header.cover .tag{
+    display:inline-block;
+    background:rgba(255,255,255,0.12);
+    padding:5px 14px;border-radius:999px;
+    font-size:12.5px; letter-spacing:.04em; text-transform:uppercase;
+    margin-bottom:18px; color:#ffd7db;
+  }
+  header.cover h1{font-size:30px;margin:0 0 10px;font-weight:700;line-height:1.3;}
+  header.cover p.sub{margin:0;color:#cfcfcf;font-size:15px;max-width:620px;}
+  header.cover .meta{
+    margin-top:26px;display:flex;gap:28px;flex-wrap:wrap;font-size:13px;color:#b9b9b9;
+  }
+  header.cover .meta b{color:#fff;font-weight:600;display:block;font-size:13.5px;margin-bottom:2px;}
+
+  /* CSS-only tabs: hidden radios drive visibility, no JS needed */
+  .tab-radio{position:absolute;opacity:0;width:0;height:0;pointer-events:none;}
+
+  nav.tabs{
+    display:flex;gap:8px;flex-wrap:wrap;
+    margin-bottom:32px;
+    position:sticky; top:0; z-index:20;
+    background:var(--bg);
+    padding:12px 0 14px;
+    border-bottom:1px solid var(--line);
+  }
+  nav.tabs label{
+    font-family:inherit;
+    cursor:pointer;
+    user-select:none;
+    text-decoration:none;color:var(--ink);
+    background:var(--panel);
+    padding:9px 16px;border-radius:999px;
+    font-size:13.5px;font-weight:600;
+    border:1px solid var(--line);
+    transition:background .15s,color .15s,border-color .15s;
+  }
+  nav.tabs label:hover{border-color:var(--accent);color:var(--accent-dark);}
+
+  .panel{display:none;margin-bottom:52px;}
+  #tab-mota:checked ~ #panel-mota,
+  #tab-dukien:checked ~ #panel-dukien,
+  #tab-usecase:checked ~ #panel-usecase,
+  #tab-cautruc:checked ~ #panel-cautruc,
+  #tab-sodo:checked ~ #panel-sodo,
+  #tab-db:checked ~ #panel-db{display:block;}
+
+  #tab-mota:checked ~ nav.tabs label[for="tab-mota"],
+  #tab-dukien:checked ~ nav.tabs label[for="tab-dukien"],
+  #tab-usecase:checked ~ nav.tabs label[for="tab-usecase"],
+  #tab-cautruc:checked ~ nav.tabs label[for="tab-cautruc"],
+  #tab-sodo:checked ~ nav.tabs label[for="tab-sodo"],
+  #tab-db:checked ~ nav.tabs label[for="tab-db"]{
+    background:var(--accent);color:#fff;border-color:var(--accent);
+  }
+
+  section{margin-bottom:0;}
+  section h2{
+    font-size:21px;font-weight:700;margin:0 0 6px;
+    display:flex;align-items:center;gap:10px;
+  }
+  section h2 .num{
+    background:var(--accent);color:#fff;
+    width:30px;height:30px;border-radius:9px;
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:14px;font-weight:700;flex:none;
+  }
+  section > p.lead{color:var(--sub);margin:0 0 20px;font-size:14.5px;}
+
+  h3{font-size:15.5px;font-weight:700;margin:22px 0 10px;color:var(--ink);}
+
+  .card{
+    background:var(--panel);
+    border-radius:var(--radius);
+    padding:20px 22px;
+    margin-bottom:14px;
+  }
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  @media (max-width:720px){.grid-2,.grid-3{grid-template-columns:1fr;}}
+
+  ul{margin:8px 0;padding-left:20px;}
+  li{margin-bottom:5px;}
+
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0;}
+  table th{
+    background:#111;color:#fff;text-align:left;
+    padding:10px 12px;font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;
+  }
+  table th:first-child{border-radius:8px 0 0 8px;}
+  table th:last-child{border-radius:0 8px 8px 0;}
+  table td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+  table tr:last-child td{border-bottom:none;}
+
+  .pill{
+    display:inline-block;background:#fff;border:1px solid var(--line);
+    padding:4px 11px;border-radius:999px;font-size:12.5px;font-weight:600;margin:3px 4px 3px 0;
+  }
+  .pill.accent{background:var(--accent);color:#fff;border-color:var(--accent);}
+
+  /* Architecture diagram */
+  .arch{display:flex;flex-direction:column;gap:0;align-items:center;}
+  .arch-row{display:flex;gap:14px;align-items:stretch;justify-content:center;width:100%;}
+  .arch-box{
+    background:#fff;border:1.5px solid var(--line);border-radius:12px;
+    padding:14px 18px;flex:1;text-align:center;
+  }
+  .arch-box.primary{border-color:var(--accent);background:#fff5f5;}
+  .arch-box .t{font-weight:700;font-size:14px;margin-bottom:4px;}
+  .arch-box .d{font-size:12px;color:var(--sub);}
+  .arrow-down{
+    font-size:20px;color:var(--accent);line-height:1;margin:6px 0;font-weight:700;
+  }
+  .arch-side{
+    display:flex;flex-direction:column;gap:8px;justify-content:center;
+  }
+  .arch-side .arch-box{padding:10px 14px;}
+  .arch-ext{
+    border:1.5px dashed var(--line) !important; background:var(--panel) !important;
+  }
+  .conn-label{font-size:11px;color:var(--sub);text-align:center;margin:2px 0;}
+
+  /* code tree */
+  pre.tree{
+    background:#141414;color:#e8e8e8;border-radius:12px;
+    padding:20px 22px;font-size:12.8px;overflow-x:auto;
+    line-height:1.55;font-family:'SF Mono',Consolas,Menlo,monospace;
+  }
+  pre.tree .dir{color:#ff8a94;font-weight:600;}
+  pre.tree .cm{color:#8a8a8a;}
+
+  /* ERD */
+  .erd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  @media (max-width:760px){.erd-grid{grid-template-columns:1fr;}}
+  .entity{
+    background:#fff;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;
+  }
+  .entity .head{
+    background:#141414;color:#fff;padding:9px 14px;font-weight:700;font-size:13.5px;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .entity .head .cnt{font-size:10.5px;color:#bbb;font-weight:500;}
+  .entity .body{padding:0;}
+  .entity .field{
+    display:flex;justify-content:space-between;gap:8px;
+    padding:6px 14px;font-size:12.3px;border-bottom:1px solid #f0f0f0;
+  }
+  .entity .field:last-child{border-bottom:none;}
+  .entity .field .k{font-weight:600;}
+  .entity .field .k.pk{color:var(--accent-dark);}
+  .entity .field .k.fk{color:#1a5fb4;}
+  .entity .field .ty{color:var(--sub);font-size:11.3px;}
+
+  .rel-list{margin-top:18px;}
+  .rel-list .card{padding:16px 20px;}
+  .rel-item{
+    display:flex;align-items:center;gap:10px;font-size:13.5px;
+    padding:6px 0;border-bottom:1px dashed var(--line);
+  }
+  .rel-item:last-child{border-bottom:none;}
+  .rel-item .e{font-weight:700;}
+  .rel-item .card-arrow{color:var(--accent);font-weight:700;}
+  .rel-item .mult{color:var(--sub);font-size:12px;}
+
+  footer{
+    text-align:center;color:var(--sub);font-size:12px;margin-top:50px;
+    border-top:1px solid var(--line);padding-top:18px;
+  }
+
+  /* Use-case diagram */
+  .usecase-card{overflow-x:auto;}
+  .usecase-svg{display:block;margin:0 auto;min-width:760px;}
+  .uc-actor-label{font-size:13px;font-weight:700;fill:var(--ink);}
+  .uc-ellipse{fill:#fff;stroke:var(--line);stroke-width:1.5;}
+  .uc-ellipse.admin{stroke:var(--accent);}
+  .uc-text{font-size:11.8px;fill:var(--ink);font-weight:600;}
+  .uc-line{stroke:#b9b9bb;stroke-width:1.3;}
+  .uc-line.admin{stroke:#e9a7ad;}
+  .uc-boundary{fill:var(--panel);stroke:var(--line);stroke-width:1.5;}
+  .uc-boundary-label{font-size:12.5px;font-weight:700;fill:var(--sub);}
+  .uc-stick{stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round;}
+  .uc-stick-head{fill:#fff;stroke:var(--ink);stroke-width:2;}
+
+  .usecase-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:12px;color:var(--sub);}
+  .usecase-legend span{display:inline-flex;align-items:center;gap:6px;}
+  .usecase-legend i{width:16px;height:2px;background:#b9b9bb;display:inline-block;}
+  .usecase-legend i.admin{background:var(--accent);}
+
+  @media print{
+    body{font-size:12.5px;}
+    header.cover{border-radius:0;}
+    nav.tabs{display:none;}
+    .tab-radio{display:none;}
+    .panel{display:block !important;margin-bottom:28px;}
+    section{page-break-inside:avoid;margin-bottom:28px;}
+    .wrap{padding:0;max-width:100%;}
+    .usecase-svg{min-width:0;width:100%;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="cover">
+    <span class="tag">Đồ án tốt nghiệp</span>
+    <h1>Xây dựng hệ thống Thương mại điện tử (E-commerce)<br>cho hãng MSI</h1>
+    <p class="sub">Tài liệu tổng quan: mô tả đề tài, công nghệ &amp; kế hoạch dự kiến, cấu trúc dự án, sơ đồ kiến trúc hệ thống và thiết kế cơ sở dữ liệu.</p>
+    <div class="meta">
+      <div><b>Phạm vi</b>Web e-commerce + phân hệ quản trị</div>
+      <div><b>Mô hình kiến trúc</b>Client – Server (3-layer), REST API</div>
+      <div><b>Nguồn</b>tong-quan-du-an-ecommerce-msi.md</div>
+    </div>
+  </header>
+
+  <input type="radio" name="tabset" id="tab-mota" class="tab-radio" checked>
+  <input type="radio" name="tabset" id="tab-dukien" class="tab-radio">
+  <input type="radio" name="tabset" id="tab-usecase" class="tab-radio">
+  <input type="radio" name="tabset" id="tab-cautruc" class="tab-radio">
+  <input type="radio" name="tabset" id="tab-sodo" class="tab-radio">
+  <input type="radio" name="tabset" id="tab-db" class="tab-radio">
+
+  <nav class="tabs">
+    <label for="tab-mota">1. Mô tả đề tài</label>
+    <label for="tab-dukien">2. Dự kiến</label>
+    <label for="tab-usecase">3. Use-case</label>
+    <label for="tab-cautruc">4. Cấu trúc dự án</label>
+    <label for="tab-sodo">5. Sơ đồ hệ thống</label>
+    <label for="tab-db">6. Cơ sở dữ liệu</label>
+  </nav>
+
+  <!-- 1. MÔ TẢ ĐỀ TÀI -->
+  <div class="panel" id="panel-mota">
+  <section id="mota">
+    <h2><span class="num">1</span>Mô tả đề tài</h2>
+    <p class="lead">Lý do chọn đề tài, mục tiêu, đối tượng sử dụng và phạm vi chức năng của hệ thống.</p>
+
+    <div class="card">
+      <h3>Lý do chọn đề tài</h3>
+      <p style="margin:0">MSI (Micro-Star International) là hãng phần cứng máy tính nổi tiếng với các dòng laptop gaming, linh kiện PC (mainboard, VGA, nguồn, case) và thiết bị ngoại vi. Thị trường bán lẻ sản phẩm công nghệ, đặc biệt gaming gear, đang phát triển mạnh tại Việt Nam, kéo theo nhu cầu về một kênh bán hàng trực tuyến chuyên biệt — có khả năng trình bày chi tiết thông số kỹ thuật, so sánh sản phẩm và hỗ trợ khách hàng ra quyết định mua hàng. Đồ án xây dựng một hệ thống e-commerce mô phỏng kênh bán hàng chính thức của MSI, vận dụng kiến thức về phân tích thiết kế hệ thống, lập trình web, cơ sở dữ liệu và bảo mật ứng dụng.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Mục tiêu đồ án</h3>
+        <ul>
+          <li>Khách hàng tìm kiếm, xem chi tiết và mua sản phẩm MSI (laptop, linh kiện, gaming gear) trực tuyến.</li>
+          <li>Phân hệ quản trị (admin) quản lý sản phẩm, đơn hàng, khách hàng, khuyến mãi.</li>
+          <li>Áp dụng quy trình phân tích – thiết kế – triển khai theo mô hình 3-layer / Client–Server.</li>
+          <li>Đảm bảo yêu cầu phi chức năng: hiệu năng, bảo mật, khả năng mở rộng.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Đối tượng sử dụng</h3>
+        <table>
+          <tr><th>Đối tượng</th><th>Vai trò</th></tr>
+          <tr><td>Khách hàng</td><td>Tìm kiếm, xem sản phẩm, đặt hàng, theo dõi đơn hàng, đánh giá</td></tr>
+          <tr><td>Quản trị viên</td><td>Quản lý sản phẩm, danh mục, đơn hàng, khuyến mãi, người dùng</td></tr>
+          <tr><td>Nhân viên CSKH <span class="pill">tuỳ chọn</span></td><td>Xử lý đơn hàng, hỗ trợ khách hàng</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Phạm vi hệ thống (Scope)</h3>
+      <div class="grid-2">
+        <div>
+          <b style="font-size:13px;">Chức năng khách hàng</b>
+          <ul>
+            <li>Đăng ký / đăng nhập tài khoản</li>
+            <li>Duyệt danh mục (laptop, mainboard, VGA, PSU, case, gaming gear...)</li>
+            <li>Tìm kiếm &amp; lọc theo dòng sản phẩm, giá, thông số kỹ thuật</li>
+            <li>Xem chi tiết sản phẩm (ảnh, specs, đánh giá)</li>
+            <li>Giỏ hàng, đặt hàng / thanh toán</li>
+            <li>Theo dõi trạng thái đơn hàng</li>
+            <li>Đánh giá, bình luận sản phẩm</li>
+          </ul>
+        </div>
+        <div>
+          <b style="font-size:13px;">Chức năng quản trị</b>
+          <ul>
+            <li>Quản lý sản phẩm &amp; danh mục (CRUD)</li>
+            <li>Quản lý đơn hàng (xác nhận, xử lý, huỷ)</li>
+            <li>Quản lý người dùng</li>
+            <li>Quản lý khuyến mãi / mã giảm giá</li>
+            <li>Thống kê, báo cáo doanh thu (dashboard)</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin:12px 0 0;font-size:13px;color:var(--sub);"><b>Ngoài phạm vi (mở rộng sau):</b> tích hợp cổng thanh toán thật (VNPay/Momo — làm ở mức sandbox mô phỏng), ứng dụng di động native.</p>
+    </div>
+  </section>
+  </div>
+
+  <!-- 2. DỰ KIẾN -->
+  <div class="panel" id="panel-dukien">
+  <section id="dukien">
+    <h2><span class="num">2</span>Dự kiến: công nghệ &amp; kế hoạch thực hiện</h2>
+    <p class="lead">Công nghệ đề xuất cho từng thành phần và lộ trình triển khai theo giai đoạn.</p>
+
+    <div class="card">
+      <h3>Công nghệ dự kiến sử dụng</h3>
+      <table>
+        <tr><th>Thành phần</th><th>Lựa chọn đề xuất</th></tr>
+        <tr><td>Frontend</td><td><span class="pill accent">Next.js (React)</span><span class="pill">TailwindCSS</span></td></tr>
+        <tr><td>Backend</td><td><span class="pill accent">Node.js + Express</span><span class="pill">TypeScript</span></td></tr>
+        <tr><td>Cơ sở dữ liệu</td><td><span class="pill accent">PostgreSQL</span><span class="pill">Prisma / TypeORM</span></td></tr>
+        <tr><td>Xác thực</td><td><span class="pill">JWT (access + refresh token)</span></td></tr>
+        <tr><td>Cache / Session</td><td><span class="pill">Redis</span></td></tr>
+        <tr><td>Lưu trữ ảnh sản phẩm</td><td><span class="pill">Cloudinary / S3-compatible</span></td></tr>
+        <tr><td>Thanh toán</td><td><span class="pill">VNPay / Momo — chế độ sandbox</span></td></tr>
+        <tr><td>Triển khai</td><td><span class="pill">Docker + Docker Compose</span></td></tr>
+      </table>
+      <p style="margin:10px 0 0;font-size:12.5px;color:var(--sub);">Backend Node.js/Express được chọn làm phương án chính; Java Spring Boot là phương án thay thế nếu môn học yêu cầu kiến trúc enterprise/Java.</p>
+    </div>
+
+    <div class="card">
+      <h3>Kế hoạch thực hiện (dự kiến)</h3>
+      <table>
+        <tr><th>Giai đoạn</th><th>Nội dung</th><th>Thời gian</th></tr>
+        <tr><td>1</td><td>Khảo sát yêu cầu, phân tích hệ thống (use-case, actor)</td><td>Tuần 1–2</td></tr>
+        <tr><td>2</td><td>Thiết kế CSDL (ERD), thiết kế UI/UX</td><td>Tuần 3–4</td></tr>
+        <tr><td>3</td><td>Phát triển chức năng khách hàng (catalog, giỏ hàng, đặt hàng)</td><td>Tuần 5–7</td></tr>
+        <tr><td>4</td><td>Phát triển chức năng quản trị (CRUD, thống kê)</td><td>Tuần 8–9</td></tr>
+        <tr><td>5</td><td>Kiểm thử, hoàn thiện, viết báo cáo</td><td>Tuần 10–12</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h3>Kết quả dự kiến đạt được</h3>
+      <ul>
+        <li>Hệ thống web e-commerce hoạt động đầy đủ chức năng mua – bán cơ bản.</li>
+        <li>Báo cáo phân tích thiết kế: use-case, ERD, sơ đồ lớp / kiến trúc.</li>
+        <li>Mã nguồn đầy đủ kèm hướng dẫn cài đặt, triển khai (Docker).</li>
+      </ul>
+    </div>
+  </section>
+  </div>
+
+  <!-- 3. USE-CASE DIAGRAM -->
+  <div class="panel" id="panel-usecase">
+  <section id="usecase">
+    <h2><span class="num">3</span>Sơ đồ use-case</h2>
+    <p class="lead">3 actor — Khách hàng, Quản trị viên, Nhân viên CSKH — và các use-case tương ứng với phạm vi chức năng ở mục 1.</p>
+
+    <div class="card usecase-card">
+      <svg class="usecase-svg" viewBox="0 0 1000 660" xmlns="http://www.w3.org/2000/svg">
+        <!-- system boundary -->
+        <rect class="uc-boundary" x="190" y="18" width="650" height="624" rx="14"/>
+        <text class="uc-boundary-label" x="515" y="42" text-anchor="middle">Hệ thống E-commerce MSI</text>
+
+        <!-- actor: Khách hàng -->
+        <g>
+          <circle class="uc-stick-head" cx="60" cy="300" r="12"/>
+          <line class="uc-stick" x1="60" y1="312" x2="60" y2="355"/>
+          <line class="uc-stick" x1="38" y1="330" x2="82" y2="330"/>
+          <line class="uc-stick" x1="60" y1="355" x2="42" y2="390"/>
+          <line class="uc-stick" x1="60" y1="355" x2="78" y2="390"/>
+          <text class="uc-actor-label" x="60" y="410" text-anchor="middle">Khách hàng</text>
+        </g>
+
+        <!-- actor: Quản trị viên -->
+        <g>
+          <circle class="uc-stick-head" cx="940" cy="150" r="12"/>
+          <line class="uc-stick" x1="940" y1="162" x2="940" y2="205"/>
+          <line class="uc-stick" x1="918" y1="180" x2="962" y2="180"/>
+          <line class="uc-stick" x1="940" y1="205" x2="922" y2="240"/>
+          <line class="uc-stick" x1="940" y1="205" x2="958" y2="240"/>
+          <text class="uc-actor-label" x="940" y="260" text-anchor="middle">Quản trị viên</text>
+        </g>
+
+        <!-- actor: Nhân viên CSKH -->
+        <g>
+          <circle class="uc-stick-head" cx="940" cy="470" r="12"/>
+          <line class="uc-stick" x1="940" y1="482" x2="940" y2="525"/>
+          <line class="uc-stick" x1="918" y1="500" x2="962" y2="500"/>
+          <line class="uc-stick" x1="940" y1="525" x2="922" y2="560"/>
+          <line class="uc-stick" x1="940" y1="525" x2="958" y2="560"/>
+          <text class="uc-actor-label" x="940" y="580" text-anchor="middle">Nhân viên CSKH</text>
+          <text class="uc-actor-label" x="940" y="596" text-anchor="middle" style="font-size:10.5px;font-weight:500;fill:var(--sub)">(tuỳ chọn)</text>
+        </g>
+
+        <!-- customer use cases (left column) -->
+        <!-- 1 -->
+        <line class="uc-line" x1="82" y1="330" x2="245" y2="78"/>
+        <ellipse class="uc-ellipse" cx="340" cy="78" rx="100" ry="26"/>
+        <text class="uc-text" x="340" y="82" text-anchor="middle">Đăng ký / Đăng nhập</text>
+
+        <!-- 2 -->
+        <line class="uc-line" x1="75" y1="320" x2="235" y2="146"/>
+        <ellipse class="uc-ellipse" cx="340" cy="146" rx="105" ry="26"/>
+        <text class="uc-text" x="340" y="150" text-anchor="middle">Duyệt danh mục sản phẩm</text>
+
+        <!-- 3 -->
+        <line class="uc-line" x1="68" y1="312" x2="230" y2="214"/>
+        <ellipse class="uc-ellipse" cx="340" cy="214" rx="110" ry="26"/>
+        <text class="uc-text" x="340" y="218" text-anchor="middle">Tìm kiếm &amp; lọc sản phẩm</text>
+
+        <!-- 4 -->
+        <line class="uc-line" x1="62" y1="305" x2="228" y2="282"/>
+        <ellipse class="uc-ellipse" cx="340" cy="282" rx="105" ry="26"/>
+        <text class="uc-text" x="340" y="286" text-anchor="middle">Xem chi tiết sản phẩm</text>
+
+        <!-- 5 -->
+        <line class="uc-line" x1="60" y1="300" x2="228" y2="350"/>
+        <ellipse class="uc-ellipse" cx="340" cy="350" rx="95" ry="26"/>
+        <text class="uc-text" x="340" y="354" text-anchor="middle">Quản lý giỏ hàng</text>
+
+        <!-- 6 -->
+        <line class="uc-line" x1="62" y1="305" x2="230" y2="418"/>
+        <ellipse class="uc-ellipse" cx="340" cy="418" rx="110" ry="26"/>
+        <text class="uc-text" x="340" y="422" text-anchor="middle">Đặt hàng / Thanh toán</text>
+
+        <!-- 7 -->
+        <line class="uc-line" x1="68" y1="312" x2="235" y2="486"/>
+        <ellipse class="uc-ellipse" cx="340" cy="486" rx="100" ry="26"/>
+        <text class="uc-text" x="340" y="490" text-anchor="middle">Theo dõi đơn hàng</text>
+
+        <!-- 8 -->
+        <line class="uc-line" x1="75" y1="320" x2="240" y2="554"/>
+        <ellipse class="uc-ellipse" cx="340" cy="554" rx="100" ry="26"/>
+        <text class="uc-text" x="340" y="558" text-anchor="middle">Đánh giá sản phẩm</text>
+
+        <!-- admin use cases (right column) -->
+        <!-- A1 -->
+        <line class="uc-line admin" x1="918" y1="170" x2="770" y2="110"/>
+        <ellipse class="uc-ellipse admin" cx="680" cy="110" rx="115" ry="26"/>
+        <text class="uc-text" x="680" y="114" text-anchor="middle">Quản lý sản phẩm &amp; danh mục</text>
+
+        <!-- A2 (shared with staff) -->
+        <line class="uc-line admin" x1="925" y1="195" x2="775" y2="208"/>
+        <ellipse class="uc-ellipse admin" cx="680" cy="208" rx="95" ry="26"/>
+        <text class="uc-text" x="680" y="212" text-anchor="middle">Quản lý đơn hàng</text>
+
+        <!-- A3 -->
+        <line class="uc-line admin" x1="930" y1="230" x2="770" y2="300"/>
+        <ellipse class="uc-ellipse admin" cx="680" cy="300" rx="95" ry="26"/>
+        <text class="uc-text" x="680" y="304" text-anchor="middle">Quản lý người dùng</text>
+
+        <!-- A4 -->
+        <line class="uc-line admin" x1="925" y1="235" x2="775" y2="392"/>
+        <ellipse class="uc-ellipse admin" cx="680" cy="392" rx="100" ry="26"/>
+        <text class="uc-text" x="680" y="396" text-anchor="middle">Quản lý khuyến mãi</text>
+
+        <!-- A5 -->
+        <line class="uc-line admin" x1="920" y1="245" x2="775" y2="484"/>
+        <ellipse class="uc-ellipse admin" cx="680" cy="484" rx="115" ry="26"/>
+        <text class="uc-text" x="680" y="488" text-anchor="middle">Thống kê báo cáo doanh thu</text>
+
+        <!-- staff -> shared order management (include) -->
+        <line class="uc-line" x1="918" y1="490" x2="775" y2="222" stroke-dasharray="4 3"/>
+        <text class="uc-text" style="font-size:10.5px;font-weight:500;fill:var(--sub)" x="845" y="350" text-anchor="middle">«include»</text>
+
+        <!-- staff -> support use case -->
+        <line class="uc-line" x1="925" y1="500" x2="775" y2="572"/>
+        <ellipse class="uc-ellipse" cx="680" cy="572" rx="100" ry="26"/>
+        <text class="uc-text" x="680" y="576" text-anchor="middle">Hỗ trợ khách hàng</text>
+      </svg>
+      <div class="usecase-legend">
+        <span><i></i> Liên kết actor — use case</span>
+        <span><i class="admin"></i> Liên kết của Quản trị viên / Nhân viên CSKH</span>
+        <span>┄┄ «include»: Nhân viên CSKH dùng chung use-case Quản lý đơn hàng với Admin</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Đặc tả tóm tắt một số use-case chính</h3>
+      <table>
+        <tr><th>Use-case</th><th>Actor</th><th>Mô tả ngắn</th></tr>
+        <tr><td>Đăng ký / Đăng nhập</td><td>Khách hàng</td><td>Tạo tài khoản, xác thực bằng email/mật khẩu, nhận JWT.</td></tr>
+        <tr><td>Tìm kiếm &amp; lọc sản phẩm</td><td>Khách hàng</td><td>Lọc theo danh mục, khoảng giá, thông số kỹ thuật (RAM, CPU, GPU...).</td></tr>
+        <tr><td>Đặt hàng / Thanh toán</td><td>Khách hàng</td><td>Tạo Order từ giỏ hàng, chọn phương thức thanh toán, áp mã khuyến mãi.</td></tr>
+        <tr><td>Quản lý đơn hàng</td><td>Admin, Nhân viên CSKH</td><td>Xác nhận, cập nhật trạng thái, huỷ đơn hàng.</td></tr>
+        <tr><td>Thống kê báo cáo doanh thu</td><td>Admin</td><td>Xem dashboard doanh thu theo thời gian, theo danh mục sản phẩm.</td></tr>
+      </table>
+    </div>
+  </section>
+  </div>
+
+  <!-- 4. CẤU TRÚC DỰ ÁN -->
+  <div class="panel" id="panel-cautruc">
+  <section id="cautruc">
+    <h2><span class="num">4</span>Cấu trúc dự án</h2>
+    <p class="lead">Đề xuất tổ chức thư mục dạng monorepo, tách rõ client / server / tài liệu.</p>
+
+    <pre class="tree"><span class="dir">msi-ecommerce/</span>
+├── <span class="dir">client/</span>                  <span class="cm"># Next.js — ứng dụng khách hàng</span>
+│   ├── <span class="dir">app/</span>                  <span class="cm"># routes: /, /products, /product/[slug], /cart, /checkout, /orders</span>
+│   ├── <span class="dir">components/</span>           <span class="cm"># ProductCard, Navbar, Filter, CartDrawer...</span>
+│   ├── <span class="dir">lib/</span>                  <span class="cm"># api client, auth helper, utils</span>
+│   ├── <span class="dir">store/</span>                 <span class="cm"># state quản lý giỏ hàng / auth (Zustand hoặc Redux)</span>
+│   ├── <span class="dir">styles/</span>
+│   └── <span class="dir">public/</span>
+│
+├── <span class="dir">admin/</span>                   <span class="cm"># Next.js — phân hệ quản trị (hoặc route /admin trong client)</span>
+│   ├── <span class="dir">app/</span>                  <span class="cm"># dashboard, products, orders, users, promotions</span>
+│   └── <span class="dir">components/</span>           <span class="cm"># DataTable, Charts, Forms...</span>
+│
+├── <span class="dir">server/</span>                  <span class="cm"># Node.js + Express + TypeScript</span>
+│   ├── <span class="dir">src/</span>
+│   │   ├── <span class="dir">modules/</span>
+│   │   │   ├── <span class="dir">auth/</span>          <span class="cm"># controller, service, dto</span>
+│   │   │   ├── <span class="dir">user/</span>
+│   │   │   ├── <span class="dir">category/</span>
+│   │   │   ├── <span class="dir">product/</span>
+│   │   │   ├── <span class="dir">cart/</span>
+│   │   │   ├── <span class="dir">order/</span>
+│   │   │   ├── <span class="dir">payment/</span>
+│   │   │   ├── <span class="dir">review/</span>
+│   │   │   ├── <span class="dir">promotion/</span>
+│   │   │   └── <span class="dir">admin/</span>
+│   │   ├── <span class="dir">middlewares/</span>      <span class="cm"># auth.middleware, error.middleware, validate</span>
+│   │   ├── <span class="dir">config/</span>           <span class="cm"># env, db connection, redis, multer/cloudinary</span>
+│   │   ├── <span class="dir">database/</span>
+│   │   │   ├── <span class="dir">migrations/</span>
+│   │   │   ├── <span class="dir">seeders/</span>
+│   │   │   └── schema.prisma    <span class="cm"># hoặc entities/*.ts nếu dùng TypeORM</span>
+│   │   └── <span class="dir">utils/</span>
+│   ├── package.json
+│   └── tsconfig.json
+│
+├── <span class="dir">docs/</span>                    <span class="cm"># báo cáo, use-case diagram, ERD, đặc tả API</span>
+├── docker-compose.yml       <span class="cm"># postgres + redis + server + client</span>
+├── .env.example
+└── README.md
+</pre>
+  </section>
+  </div>
+
+  <!-- 5. SƠ ĐỒ HỆ THỐNG -->
+  <div class="panel" id="panel-sodo">
+  <section id="sodo">
+    <h2><span class="num">5</span>Sơ đồ hệ thống</h2>
+    <p class="lead">Kiến trúc 3 lớp (Client – Server – Database), giao tiếp qua REST API, có thành phần cache và dịch vụ ngoài.</p>
+
+    <div class="card">
+      <div class="arch">
+        <div class="arch-row">
+          <div class="arch-box primary" style="max-width:640px">
+            <div class="t">Client Layer</div>
+            <div class="d">Next.js (React) + TailwindCSS — Web khách hàng &amp; trang quản trị · Trình duyệt người dùng</div>
+          </div>
+        </div>
+        <div class="arrow-down">↕</div>
+        <div class="conn-label">HTTPS · REST API (JSON) · JWT trong header Authorization</div>
+
+        <div class="arch-row">
+          <div class="arch-box primary" style="max-width:640px">
+            <div class="t">Application Layer</div>
+            <div class="d">Node.js + Express (TypeScript) — Services: Auth, Product, Category, Cart, Order, Payment, Review, Promotion, Admin</div>
+          </div>
+          <div class="arch-side">
+            <div class="arch-box arch-ext">
+              <div class="t" style="font-size:12.5px">Payment Gateway</div>
+              <div class="d">VNPay / Momo (sandbox)</div>
+            </div>
+            <div class="arch-box arch-ext">
+              <div class="t" style="font-size:12.5px">Image Storage</div>
+              <div class="d">Cloudinary / S3</div>
+            </div>
+          </div>
+        </div>
+        <div class="arrow-down">↕</div>
+        <div class="conn-label">Query / ORM (Prisma) · Cache read-through</div>
+
+        <div class="arch-row">
+          <div class="arch-box" style="max-width:300px">
+            <div class="t">PostgreSQL</div>
+            <div class="d">Dữ liệu chính: user, product, order, review...</div>
+          </div>
+          <div class="arch-box" style="max-width:300px">
+            <div class="t">Redis</div>
+            <div class="d">Cache danh mục/sản phẩm, session, giỏ hàng tạm</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Luồng nghiệp vụ chính (mua hàng)</h3>
+      <p style="margin:0;font-size:13.5px;">
+        <span class="pill">Khách hàng</span>→
+        <span class="pill">Duyệt danh mục / tìm kiếm sản phẩm</span>→
+        <span class="pill">Xem chi tiết sản phẩm</span>→
+        <span class="pill">Thêm vào giỏ hàng</span>→
+        <span class="pill">Checkout</span>→
+        <span class="pill accent">Tạo đơn hàng (Order)</span>→
+        <span class="pill">Thanh toán (sandbox)</span>→
+        <span class="pill">Theo dõi trạng thái đơn hàng</span>
+      </p>
+    </div>
+  </section>
+  </div>
+
+  <!-- 6. DATABASE -->
+  <div class="panel" id="panel-db">
+  <section id="db">
+    <h2><span class="num">6</span>Thiết kế cơ sở dữ liệu (ERD)</h2>
+    <p class="lead">Các thực thể chính và quan hệ giữa chúng, phục vụ phạm vi chức năng đã nêu ở mục 1.</p>
+
+    <div class="erd-grid">
+
+      <div class="entity">
+        <div class="head">User <span class="cnt">người dùng</span></div>
+        <div class="body">
+          <div class="field"><span class="k pk">id</span><span class="ty">PK · uuid</span></div>
+          <div class="field"><span class="k">full_name</span><span class="ty">varchar</span></div>
+          <div class="field"><span class="k">email</span><span class="ty">varchar · unique</span></div>
+          <div class="field"><span class="k">password_hash</span><span class="ty">varchar</span></div>
+          <div class="field"><span class="k">phone</span><span class="ty">varchar</span></div>
+          <div class="field"><span class="k">role</span><span class="ty">enum(customer,admin,staff)</span></div>
+          <div class="field"><span class="k">created_at</span><span class="ty">timestamp</span></div>
+        </div>
+      </div>
+
+      <div class="entity">
+        <div class="head">Category <span class="cnt">danh mục</span></div>
+        <div class="body">
+          <div class="field"><span class="k pk">id</span><span class="ty">PK · uuid</span></div>
+          <div class="field"><span class="k">name</span><span class="ty">varchar</span></div>
+          <div class="field"><span class="k">slug</span><span class="ty">varchar · unique</span></div>
+          <div class="field"><span class="k fk">parent_id</span><span class="ty">FK → Category · nullable</span></div>
+        </div>
+      </div>
+
+      <div class="entity">
+        <div class="head">Product <span class="cnt">sản phẩm</span></div>
+        <div class="body">
+          <div class="field"><span class="k pk">id</span><span class="ty">PK · uuid</span></div>
+          <div class="field"><span class="k fk">category_id</span><span class="ty">FK → Category</span></div>
+          <div class="field"><span class="k">name</span><span class="ty">varchar</span></div>
+          <div class="field"><span class="k">slug</span><span class="ty">varchar · unique</span></div>
+          <div class="field"><span class="k">price</span><span class="ty">numeric</span></div>
+          <div class="field"><span class="k">stock</span><span class="ty">int</span></div>
+          <div class="field"><span class="k">specs</span><span class="ty">jsonb</span></div>
+          <div class="field"><span class="k">images</span><span class="ty">text[]</span></div>
+          <div class="field"><span class="k">status</span><span class="ty">enum(active,hidden)</span></div>
+        </div>
+      </div>
+
+      <div class="entity">
+        <div class="head">Cart <span class="cnt">giỏ hàng</span></div>
+        <div class="body">
+          <div class="field"><span class="k pk">id</span><span class="ty">PK · uuid</span></div>
+          <div class="field"><span class="k fk">user_id</span><span class="ty">FK → User · unique</span></div>
+          <div class="field"><span class="k">updated_at</span><span class="ty">timestamp</span></div>
+        </div>
+      </div>
+
+      <div class="entity">
+        <div class="head">CartItem <span class="cnt">dòng giỏ hàng</span></div>
+        <div class="body">
+          <div class="field"><span class="k pk">id</span><span class="ty">PK · uuid</span></div>
+          <div class="field"><span class="k fk">cart_id</span><span class="ty">FK → Cart</span></div>
+          <div class="field"><span class="k fk">product_id</span><span class="ty">FK → Product</span></div>
+          <div class="field"><span class="k">quantity</span><span class="ty">int</span></div>
+        </div>
+      </div>
+
+      <div class="entity">
+        <div class="head">Order <span class="cnt">đơn hàng</span></div>
+        <div class="body">
+          <div class="field"><span class="k pk">id</span><span class="ty">PK · uuid</span></div>
+          <div class="field"><span class="k fk">user_id</span><span class="ty">FK → User</span></div>
+          <div class="field"><span class="k fk">promotion_id</span><span class="ty">FK → Promotion · nullable</span></div>
+          <div class="field"><span class="k">status</span><span class="ty">enum(pending,confirmed,shipping,completed,cancelled)</span></div>
+          <div class="field"><span class="k">shipping_address</span><span class="ty">text</span></div>
+          <div class="field"><span class="k">total_amount</span><span class="ty">numeric</span></div>
+          <div class="field"><span class="k">created_at</span><span class="ty">timestamp</span></div>
+        </div>
+      </div>
+
+      <div class="entity">
+        <div class="head">OrderItem <span class="cnt">dòng đơn hàng</span></div>
+        <div class="body">
+          <div class="field"><span class="k pk">id</span><span class="ty">PK · uuid</span></div>
+          <div class="field"><span class="k fk">order_id</span><span class="ty">FK → Order</span></div>
+          <div class="field"><span class="k fk">product_id</span><span class="ty">FK → Product</span></div>
+          <div class="field"><span class="k">quantity</span><span class="ty">int</span></div>
+          <div class="field"><span class="k">unit_price</span><span class="ty">numeric</span><span class="ty">(giá tại thời điểm mua)</span></div>
+        </div>
+      </div>
+
+      <div class="entity">
+        <div class="head">Payment <span class="cnt">thanh toán</span></div>
+        <div class="body">
+          <div class="field"><span class="k pk">id</span><span class="ty">PK · uuid</span></div>
+          <div class="field"><span class="k fk">order_id</span><span class="ty">FK → Order · unique</span></div>
+          <div class="field"><span class="k">method</span><span class="ty">enum(cod,vnpay,momo)</span></div>
+          <div class="field"><span class="k">status</span><span class="ty">enum(pending,paid,failed)</span></div>
+          <div class="field"><span class="k">transaction_ref</span><span class="ty">varchar · nullable</span></div>
+          <div class="field"><span class="k">paid_at</span><span class="ty">timestamp · nullable</span></div>
+        </div>
+      </div>
+
+      <div class="entity">
+        <div class="head">Review <span class="cnt">đánh giá</span></div>
+        <div class="body">
+          <div class="field"><span class="k pk">id</span><span class="ty">PK · uuid</span></div>
+          <div class="field"><span class="k fk">user_id</span><span class="ty">FK → User</span></div>
+          <div class="field"><span class="k fk">product_id</span><span class="ty">FK → Product</span></div>
+          <div class="field"><span class="k">rating</span><span class="ty">int (1–5)</span></div>
+          <div class="field"><span class="k">comment</span><span class="ty">text</span></div>
+          <div class="field"><span class="k">created_at</span><span class="ty">timestamp</span></div>
+        </div>
+      </div>
+
+      <div class="entity">
+        <div class="head">Promotion <span class="cnt">khuyến mãi</span></div>
+        <div class="body">
+          <div class="field"><span class="k pk">id</span><span class="ty">PK · uuid</span></div>
+          <div class="field"><span class="k">code</span><span class="ty">varchar · unique</span></div>
+          <div class="field"><span class="k">discount_type</span><span class="ty">enum(percent,fixed)</span></div>
+          <div class="field"><span class="k">discount_value</span><span class="ty">numeric</span></div>
+          <div class="field"><span class="k">start_date / end_date</span><span class="ty">timestamp</span></div>
+          <div class="field"><span class="k">usage_limit</span><span class="ty">int · nullable</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="rel-list">
+      <div class="card">
+        <h3 style="margin-top:0">Quan hệ chính giữa các thực thể</h3>
+        <div class="rel-item"><span class="e">User</span><span class="mult">(1)</span><span class="card-arrow">—</span><span class="mult">(1)</span><span class="e">Cart</span></div>
+        <div class="rel-item"><span class="e">User</span><span class="mult">(1)</span><span class="card-arrow">—</span><span class="mult">(N)</span><span class="e">Order</span></div>
+        <div class="rel-item"><span class="e">User</span><span class="mult">(1)</span><span class="card-arrow">—</span><span class="mult">(N)</span><span class="e">Review</span></div>
+        <div class="rel-item"><span class="e">Category</span><span class="mult">(1)</span><span class="card-arrow">—</span><span class="mult">(N)</span><span class="e">Product</span> <span class="mult">· tự tham chiếu cho danh mục con (parent_id)</span></div>
+        <div class="rel-item"><span class="e">Cart</span><span class="mult">(1)</span><span class="card-arrow">—</span><span class="mult">(N)</span><span class="e">CartItem</span><span class="card-arrow">—</span><span class="mult">(N:1)</span><span class="e">Product</span></div>
+        <div class="rel-item"><span class="e">Order</span><span class="mult">(1)</span><span class="card-arrow">—</span><span class="mult">(N)</span><span class="e">OrderItem</span><span class="card-arrow">—</span><span class="mult">(N:1)</span><span class="e">Product</span></div>
+        <div class="rel-item"><span class="e">Order</span><span class="mult">(1)</span><span class="card-arrow">—</span><span class="mult">(1)</span><span class="e">Payment</span></div>
+        <div class="rel-item"><span class="e">Order</span><span class="mult">(N)</span><span class="card-arrow">—</span><span class="mult">(1)</span><span class="e">Promotion</span> <span class="mult">· nullable, tại thời điểm đặt hàng</span></div>
+        <div class="rel-item"><span class="e">Product</span><span class="mult">(1)</span><span class="card-arrow">—</span><span class="mult">(N)</span><span class="e">Review</span></div>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <footer>
+    Tài liệu tổng quan đồ án — Hệ thống E-commerce MSI · Nguồn nội dung mục 1–2: tong-quan-du-an-ecommerce-msi.md · Mục 3–6 là đề xuất thiết kế dựa trên phạm vi đã nêu.
+  </footer>
+
+</div>
+
+</body>
+</html>
